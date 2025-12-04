@@ -33,3 +33,7 @@ instance/
 environment/
 
 .vscode/
+
+# Docker
+Dockerfile
+

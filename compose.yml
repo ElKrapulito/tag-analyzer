@@ -1,0 +1,41 @@
+services:
+  # Backend Service
+  backend:
+    build: ./back-grant-tag
+    ports:
+      - "5000:5000"
+    environment:
+      - MONGO_URI=mongodb://mongo:27017/
+      - DB_NAME=grant_tagging_db
+      - ANALYZER_TYPE=pandas
+    depends_on:
+      - mongo
+    networks:
+      - app-network
+
+  # Frontend Service
+  frontend:
+    build: ./front-grant-tag
+    ports:
+      - "5173:80"
+    depends_on:
+      - backend
+    networks:
+      - app-network
+
+  # MongoDB Service
+  mongo:
+    image: mongo:latest
+    ports:
+      - "27017:27017"
+    volumes:
+      - mongo-data:/data/db
+    networks:
+      - app-network
+
+networks:
+  app-network:
+    driver: bridge
+
+volumes:
+  mongo-data:

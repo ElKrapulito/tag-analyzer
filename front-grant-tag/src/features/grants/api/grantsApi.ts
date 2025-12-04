@@ -1,8 +1,12 @@
 import axios from 'axios';
 
-const API_URL = 'http://localhost:5000';
+// If running in Docker/Nginx, the API is proxied via /api
+// If running locally, it might still be localhost:5000. 
+// We can check environment or just default to the relative path if served by nginx.
+const API_URL = import.meta.env.VITE_API_URL || 'http://localhost:5000';
 
 export interface Tag {
+
   id: string;
   tag_name: string;
 }
