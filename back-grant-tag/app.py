@@ -12,8 +12,8 @@ load_dotenv()
 
 def create_app():
     app = Flask(__name__)
-    CORS(app)
 
+    CORS(app, resources={r"/*": {"origins": "*"}})
     # Configuration
     MONGO_URI = os.getenv("MONGO_URI", "mongodb://localhost:27017/")
     DB_NAME = os.getenv("DB_NAME", "grant_tagging_db")
